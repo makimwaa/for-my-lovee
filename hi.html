@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dearest Love ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #75a9d2;
+    --deep: #315c83;
+    --light: #eaf6ff;
+    --white: #ffffff;
+    --pink: #d5b9d9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    background: #c9e6fa;
+    overflow-x: hidden;
+}
+
+/* DREAMY BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 15% 15%, #ffffff 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #a7d4f3 0%, transparent 40%),
+        linear-gradient(135deg, #e5f5ff, #b9dcf5, #d7edff);
+}
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.4);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow.one {
+    top: 10%;
+    left: -100px;
+}
+
+.glow.two {
+    bottom: 5%;
+    right: -100px;
+}
+
+/* STARS */
+
+.star {
+    position: fixed;
+    color: white;
+    pointer-events: none;
+    animation: twinkle 3s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { opacity: .25; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: rgba(255,255,255,.75);
+    pointer-events: none;
+    animation: float 10s linear forwards;
+    z-index: -1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .8; }
+    100% {
+        transform: translateY(-110vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN SCREEN */
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #658eae;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.main h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 500;
+    color: #345f85;
+    line-height: 1.25;
+}
+
+.main h1 span {
+    display: block;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2em;
+    color: #669bc5;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #668ba9;
+    font-size: 13px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px auto;
+    color: #83b4d7;
+    font-size: 18px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 50px;
+    height: 1px;
+    background: rgba(86,137,177,.35);
+}
+
+/* ENVELOPE */
+
+.envelope-wrapper {
+    width: 300px;
+    height: 215px;
+    margin: 30px auto 15px;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #a5cce9;
+    border-radius: 8px;
+    box-shadow:
+        0 25px 55px rgba(47,92,130,.23),
+        inset 0 0 20px rgba(255,255,255,.25);
+    cursor: pointer;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #8bb9dc;
+    border-radius: 8px;
+}
+
+.letter-peek {
+    position: absolute;
+    width: 88%;
+    height: 90%;
+    background: #fff;
+    left: 6%;
+    bottom: 5px;
+    border-radius: 5px;
+    transition: transform 1s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.letter-peek p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: #5689b5;
+}
+
+.letter-peek small {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+    color: #90acc1;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #c4e2f6, #9bc6e7);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 8px;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #7faed3;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+    border-radius: 8px;
+}
+
+.seal {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 48px;
+    width: 48px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #d7eafa);
+    color: #6699c2;
+    font-size: 25px;
+    display: grid;
+    place-items: center;
+    z-index: 6;
+    box-shadow: 0 4px 15px rgba(49,92,131,.2);
+    transition: opacity .3s;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .letter-peek {
+    transform: translateY(-115px);
+}
+
+.open-button {
+    border: 1px solid rgba(255,255,255,.8);
+    background: rgba(255,255,255,.4);
+    padding: 13px 28px;
+    border-radius: 40px;
+    color: #456f94;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(75,125,165,.1);
+}
+
+.open-button:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(75,125,165,.2);
+}
+
+.instruction {
+    font-size: 11px;
+    color: #668ba9;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* LOVE LETTER */
+
+#letter {
+    display: none;
+    width: min(760px, 94%);
+    margin: 30px auto 80px;
+    padding: 55px 60px;
+    background:
+        linear-gradient(rgba(255,255,255,.97), rgba(249,253,255,.97));
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 5px;
+    box-shadow:
+        0 25px 80px rgba(48,94,134,.17),
+        0 0 0 8px rgba(255,255,255,.15);
+    animation: appear 1s ease;
+    position: relative;
+}
+
+#letter.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.corner {
+    position: absolute;
+    color: #a2c9e5;
+    font-size: 26px;
+}
+
+.corner.top-left { top: 15px; left: 18px; }
+.corner.top-right { top: 15px; right: 18px; }
+.corner.bottom-left { bottom: 15px; left: 18px; }
+.corner.bottom-right { bottom: 15px; right: 18px; }
+
+.letter-header {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #dcecf7;
+    margin-bottom: 30px;
+}
+
+.letter-header .heart-icon {
+    font-size: 30px;
+    color: #78a9cf;
+}
+
+.letter-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(35px, 6vw, 48px);
+    color: #477ba4;
+    margin: 10px 0;
+}
+
+.letter-header p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #91adc3;
+}
+
+.message {
+    color: #58758d;
+    font-size: 14px;
+    line-height: 2.05;
+    text-align: justify;
+}
+
+.message p {
+    margin-bottom: 23px;
+}
+
+.message strong {
+    color: #356d98;
+}
+
+.letter-ending {
+    border-top: 1px solid #dcecf7;
+    margin-top: 35px;
+    padding-top: 30px;
+    text-align: center;
+}
+
+.letter-ending .big-heart {
+    font-size: 38px;
+    color: #76a9d1;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+}
+
+.letter-ending h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 37px;
+    color: #477da7;
+    margin-top: 12px;
+}
+
+.letter-ending p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #7798b0;
+    margin-top: 12px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #588bb4;
+    margin-top: 20px;
+}
+
+.back-button {
+    margin-top: 28px;
+    padding: 11px 25px;
+    border: none;
+    background: #a5cbe8;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #679bc5;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #6e95b4;
+}
+
+@media(max-width: 600px) {
+    .main {
+        padding: 50px 15px;
+    }
+
+    .envelope-wrapper {
+        width: 270px;
+        height: 190px;
+    }
+
+    #letter {
+        padding: 45px 25px;
+        margin-top: 20px;
+    }
+
+    .message {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .corner {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="main" id="home">
+
+    <p class="top-label">✧ a little piece of my heart ✧</p>
+
+    <h1>
+        For The Love Of My
+        <span>Life ♡</span>
+    </h1>
+
+    <p class="subtitle">
+        A special letter, written with all my love.
+    </p>
+
+    <div class="divider">♡</div>
+
+    <div class="envelope-wrapper">
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter-peek">
+                <p>My Sweet Love</p>
+                <small>SEALED WITH LOVE ♡</small>
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="flap"></div>
+            <div class="seal">♡</div>
+        </div>
+    </div>
+
+    <button class="open-button" onclick="openLetter()">
+        OPEN MY LETTER ♡
+    </button>
+
+    <p class="instruction">
+        A little surprise just for you.
+    </p>
+
+</div>
+
+<!-- LOVE LETTER -->
+
+<article id="letter">
+
+    <span class="corner top-left">✧</span>
+    <span class="corner top-right">✧</span>
+    <span class="corner bottom-left">✧</span>
+    <span class="corner bottom-right">✧</span>
+
+    <div class="letter-header">
+        <div class="heart-icon">♡</div>
+        <h2>Happy 1st Monthsary!</h2>
+        <p>TO THE PERSON I CHOOSE EVERY DAY</p>
+    </div>
+
+    
+<div class="message">
+
+<p>happy 1st monthsary, my loveeeee! 💕</p>
+
+<p>
+i honestly can't believe na one month na pala tayo. it may seem like a short time for some people, pero for me, this first month has been one of the most beautiful beginnings i've ever experienced. i'm genuinely happy and grateful na ikaw ang taong nakilala ko, minahal ko, at ngayon ay kasama ko sa pagbuo ng isang magandang kuwento ng pagmamahalan.
+</p>
+
+<p>
+i hope you know how much you mean to me. hindi ko man palaging nasasabi o naipapakita nang tama sayoT^T, i want you to know that you hold such a special place in my heart. i love everything about you, not just the things that makes you beautiful in my eyes, but also the little things that make you uniquely you. i love your smile, your laugh, your personality, your little habits, and even the simplest things na ginagawa mo without realizing how much happiness they bring me. sometimes, i find myself smiling for no reason, only to realize na ikaw pala ang iniisip ko.
+</p>
+
+<p>
+you have no idea how much happiness your presence brings into my life. kahit simpleng conversation lang natin, it already means so much to me. even on my most ordinary days, knowing that i have you makes everything feel a little more special. i never want you to question how much i adore you because my feelings for you are far deeper than what these words could ever express.
+</p>
+
+<p>
+i don't want to love you only when everything is easy and beautiful. gusto kitang mahalin kahit sa mga araw na hindi tayo okay, sa mga panahong pareho tayong pagod, at sa mga pagkakataong hindi natin agad naiintindihan ang isa't isa. i know we won't always have perfect days, and madalas may mga misunderstandings tayo, but i hope we never allow temporary problems to ruin something we genuinely want to keep. let's always choose communication over silence (pleaseT^T), understanding over pride, and love over giving up. I know we’re not perfect pero ang gusto ko ay maging totoo tayo sa isa't isa at patuloy na matutong mahalin ang bawat bahagi ng ating pagkatao.
+</p>
+
+<p>
+i want to be part of every chapter of your life. gusto kong masaksihan ang bawat tagumpay mo, maging isa sa mga taong unang magdiriwang para sa iyo, at samahan ka sa mga panahong pakiramdam mo ay napakahirap ng lahat. when you're tired, i want to remind you that you don't always have to be strong. when you doubt yourself, i'll remind you of how capable and wonderful you are. at kapag masaya ka, gusto kong makisaya at maging isa sa mga dahilan kung bakit mas lalo kang napapangiti.
+</p>
+
+<p>
+please remember that you never have to be perfect just to deserve my love. hindi mo kailangang mag tago ng mga kahinaan mo o magpanggap na palagi kang okay. i want to know every side of you, even the parts that you're sometimes afraid to show me. i want you to feel comfortable being yourself around me because i want to love the real you, not some version of you that you think i would prefer. you are already more than enough, my loveee, and i hope that i can make you feel that way every single day.
+</p>
+
+<p>
+i also want you to know that i'm not just here for the excitement of having a relationship. i'm here because i genuinely want to build something meaningful with you. hindi lang kita gustong makasama sa mga masasayang pagkakataon gusto rin kitang makasama sa mga panahong kailangan natin ng mas mahabang pasensya at mas malalim na pag-unawa sa isa’t isa. i want us to grow together, discover new things about each other, and become better individuals while building a stronger relationship.
+</p>
+
+<p>
+if there's one thing i wish for, it's to have more time and memories with you. gusto ko pang maranasan ang maraming unang beses kasama ka, random dates (soon), more late-night conversations, more laughter, more adventures, and more little moments that we'll eventually look back on with the biggest smiles. i want to celebrate more monthsaries with you until we reach anniversaries, and hopefully, many more years after that. i want to look back someday and say, "look how far we've come, and look how much love we've shared."
+</p>
+
+<p>
+thank you for coming into my life, my loveee. salamat dahil pinili mo rin akong maging bahagi ng buhay mo. i may not always have the sweetest words or the perfect way of expressing my feelings, but please never doubt the sincerity of my love for you. i will always try my best to make you feel appreciated, respected, understood, and loved. hindi ko gustong maging dahilan ng pagdududa mo sa sarili mo gusto kong maging isa sa mga taong magpapaalala sa iyo kung gaano ka kahalaga.
+</p>
+
+<p>
+and if life ever gives me the chance to start everything all over again, i would still choose you. kahit ilang beses pa akong ibalik sa simula, ikaw pa rin ang hahanapin at pipiliin ng puso ko. i don't know exactly what the future has prepared for us, but i know that i want to face it with you. i want to keep discovering you, keep falling in love with you, and keep finding new reasons to appreciate you as the days goes by.
+</p>
+
+<p>
+you are not just someone i love, you are someone i genuinely want to keep loving. ikaw ang taong gusto kong makasama sa mga simpleng sandali, sa malalaking pangarap, at sa bawat hamon o pagsubok ng buhay na naghihintay sa atin. i don't need a perfect love story because having a genuine one with you is already more than enough for me.
+</p>
+
+<p>
+happy 1st monthsary, my sweetest loveeee! this is only the beginning of our story, and i can't wait to see all the beautiful chapters we'll create together. sana hindi tayo magsawang piliin, intindihin, at mahalin ang isa't isa. no matter how many months and years pass, i hope we never lose the love and appreciation we have for each other today, i love you so much my loveee!
+</p>
+
+</div>
+
+
+    <div class="letter-ending">
+        <div class="big-heart">♡</div>
+
+        <h3>I love you endlessly.</h3>
+
+        <p>
+        Ikaw ang pipiliin ko ngayon, bukas,<br>
+        at sa bawat araw na darating.
+        </p>
+
+        <div class="signature">
+            Always yours, my loveee ♡
+        </div>
+
+        <button class="back-button" onclick="backToTop()">
+            Back to the beginning ↑
+        </button>
+    </div>
+
+</article>
+
+<footer>
+    OUR FIRST MONTH TO MANY MORE. ♡
+</footer>
+
+<script>
+
+// Generate stars
+
+for (let i = 0; i < 35; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (5 + Math.random() * 12) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+}
+
+// Floating hearts
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > .5 ? "♡" : "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createHeart, 700);
+
+// Open letter
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        letter.classList.add("show");
+
+        setTimeout(() => {
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 250);
+
+    }, 850);
+}
+
+// Back to top
+
+function backToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
